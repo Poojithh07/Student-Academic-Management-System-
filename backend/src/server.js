@@ -4,6 +4,7 @@ const cors = require("cors");
 require("dotenv").config();
 const authRoutes = require("./routes/auth");
 const subjectRoutes = require("./routes/subjects");
+const attendanceRoutes = require("./routes/attendance");
 const authMiddleware = require("./middleware/authMiddleware");
 const db = require("./config/db");
 console.log("Database object:", typeof db);
@@ -19,6 +20,7 @@ app.use(cors({
 app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/subjects", subjectRoutes);
+app.use("/api/attendance", attendanceRoutes);
 
 // Welcome route
 app.get("/", (req, res) => {
