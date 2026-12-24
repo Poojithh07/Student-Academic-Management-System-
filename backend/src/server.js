@@ -5,6 +5,7 @@ require("dotenv").config();
 const authRoutes = require("./routes/auth");
 const subjectRoutes = require("./routes/subjects");
 const attendanceRoutes = require("./routes/attendance");
+const materialRoutes = require("./routes/materials");
 const authMiddleware = require("./middleware/authMiddleware");
 const db = require("./config/db");
 console.log("Database object:", typeof db);
@@ -16,11 +17,16 @@ const PORT = process.env.PORT || 5000;
 app.use(cors({
   origin: "http://localhost:5173",
 }));
+console.log("Auth:", typeof authRoutes);
+console.log("Subjects:", typeof subjectRoutes);
+console.log("Attendance:", typeof attendanceRoutes);
+console.log("Materials:", typeof materialRoutes);
 
 app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/subjects", subjectRoutes);
 app.use("/api/attendance", attendanceRoutes);
+app.use("/api/materials", materialRoutes);
 
 // Welcome route
 app.get("/", (req, res) => {
